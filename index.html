@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>サメに説法マップ</title>
+<meta name="claude:search" content="YouTubeチャンネル「僧侶えしゅんのサメに説法」の動画497本を、9つの分野と49の見出しに整理したカテゴリマップ。面積で本数がわかる地図から見出しを選ぶと、その分野が全体の何％にあたるかと動画の一覧が表示され、タイトルからYouTubeを開ける。法話、仏教、天台宗の動画集・索引・目次。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Zen+Old+Mincho:wght@600;900&display=swap" rel="stylesheet">
+<style>
+/* 設計: サメの灰青を地色に、法灯の山吹を差し色。上から「全体の帯 → 面積マップ → 見出しつき一覧」の一列構成 */
+:root{
+  --paper:#e9eef1; --card:#fafcfc; --ink:#16232d; --muted:#566673; --line:#c9d4db; --accent:#b47a12; --accent-ink:#7a5208;
+  --display:"Zen Old Mincho","Hiragino Mincho ProN","Yu Mincho",serif;
+  --body:"Zen Kaku Gothic New","Hiragino Kaku Gothic ProN","Yu Gothic","Meiryo",sans-serif;
+  --ca:#3d6c9c; --cb:#75579a; --cc:#a35c26; --cd:#a03a3f; --ce:#2f7d70; --cf:#586877; --cg:#80701f; --ch:#47793b; --ci:#aa4c77;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){color-scheme:dark;--paper:#111a21;--card:#19252e;--ink:#e6edf1;--muted:#9aabb7;--line:#2f404c;--accent:#e0a93a;--accent-ink:#f0c46a}}
+:root[data-theme="dark"]{color-scheme:dark;--paper:#111a21;--card:#19252e;--ink:#e6edf1;--muted:#9aabb7;--line:#2f404c;--accent:#e0a93a;--accent-ink:#f0c46a}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.7}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;line-height:1.3;margin:0}
+.num{font-variant-numeric:tabular-nums}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{padding:36px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.12em;color:var(--accent-ink);font-weight:700;margin:0 0 6px}
+.top h1{font-size:clamp(30px,5vw,46px);font-weight:900}
+.lede{max-width:40em;margin:12px 0 0;color:var(--muted)}
+.lede b{color:var(--ink)}
+.toplinks{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:14px}
+.toplinks a{text-decoration-color:var(--accent);text-underline-offset:4px}
+</style>
+<header class="top"><div class="wrap">
+  <p class="eyebrow">僧侶えしゅんのサメに説法 ・ 動画の見取り図</p>
+  <h1>サメに説法マップ</h1>
+  <p class="lede">兵庫県姫路市・天台宗 正明寺の僧侶えしゅんさんの法話 <b class="num" id="total">497</b>本を、<b>9つの分野</b>と<b>49の見出し</b>に分けました。地図の面積は本数です。見出しを選ぶと、そこが全体のどのあたりかを確かめながら動画を探せます。</p>
+  <p class="toplinks"><a href="https://www.youtube.com/channel/UCQkZuC9qSb3WWfJxmZS1rKw" target="_blank" rel="noopener">YouTubeチャンネルを開く</a><a href="#index">見出しつき一覧へ</a></p>
+</div></header>
+
+<style>
+.sec{padding:28px 0 0}
+.sec h2{font-size:22px;font-weight:900;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sec h2 small{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
+.share{display:flex;height:46px;border-radius:6px;overflow:hidden;margin-top:14px;border:1px solid var(--line)}
+.share button{border:0;padding:0 2px;min-width:30px;color:#fff;font-size:12px;font-weight:700;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:clip;line-height:1.2;transition:filter .15s}
+.share button span{display:block;font-weight:500;opacity:.9}
+.share button .s1{display:none}
+.share button:hover{filter:brightness(1.12)}
+.share button.dim{filter:saturate(.25) brightness(.8);opacity:.55}
+</style>
+<section class="sec"><div class="wrap">
+  <h2>全体の内訳 <small>帯の長さが本数の割合です。押すとその分野の見出しへ進みます</small></h2>
+  <div class="share" id="share" aria-label="分野ごとの本数の割合"></div>
+</div></section>
+
+<style>
+.map{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.blk{background:var(--card);border:1px solid var(--line);border-top:6px solid var(--c);border-radius:6px;padding:10px 10px 12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.blk-h{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;border:0;background:none;padding:0;text-align:left}
+.blk-h b{font-family:var(--display);font-size:18px;font-weight:900}
+.blk-h .num{font-size:13px;color:var(--muted)}
+.blk p{margin:0;font-size:13px;color:var(--muted);line-height:1.5}
+.tiles{display:flex;flex-wrap:wrap;gap:5px;flex:1}
+.tile{border:0;border-radius:4px;background:var(--c);color:#fff;text-align:left;padding:7px 9px;min-height:54px;display:flex;flex-direction:column;justify-content:space-between;gap:2px;font-size:13px;line-height:1.35;font-weight:500;transition:transform .12s,filter .12s}
+.tile:hover{filter:brightness(1.13);transform:translateY(-1px)}
+.tile .num{font-size:17px;font-weight:700;line-height:1}
+.tile .num i{font-style:normal;font-size:11px;font-weight:500;opacity:.85;margin-left:2px}
+.tile[aria-current="true"]{outline:3px solid var(--accent);outline-offset:1px}
+</style>
+<section class="sec"><div class="wrap">
+  <h2>カテゴリマップ <small>枠＝分野、色つきのタイル＝見出し。大きいほど本数が多い</small></h2>
+  <div class="map" id="map"></div>
+</div></section>
+
+<style>
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line);padding:10px 0;margin-top:28px}
+.bar .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px;scrollbar-width:thin}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:3px 12px;font-size:13px;white-space:nowrap}
+.chip::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--c,var(--muted));margin-right:6px}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.tools input,.tools select{font:inherit;font-size:14px;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 10px;min-width:0}
+.tools input{flex:1 1 220px}
+.where{margin:18px 0 0;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c,var(--accent));border-radius:6px;padding:14px 16px}
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 8px;align-items:baseline;font-size:14px;color:var(--muted)}
+.crumbs button{border:0;background:none;padding:0;text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.crumbs strong{font-family:var(--display);font-size:22px;color:var(--ink);font-weight:900}
+.where p{margin:6px 0 0;font-size:14px;color:var(--muted)}
+.where p b{color:var(--ink)}
+.meter{display:flex;height:10px;border-radius:5px;overflow:hidden;background:var(--line);margin-top:10px}
+.meter i{display:block;background:var(--c);opacity:.3}
+.meter i.on{opacity:1}
+.sibs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.sibs button{border:1px solid var(--line);background:none;border-radius:4px;padding:2px 9px;font-size:13px}
+.sibs button[aria-current="true"]{background:var(--c);border-color:var(--c);color:#fff}
+.grp{margin-top:26px}
+.grp>h3{font-size:20px;font-weight:900;padding-left:12px;border-left:6px solid var(--c);display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.grp>h3 small,.sub h4 small{font-family:var(--body);font-size:13px;font-weight:500;color:var(--muted)}
+.sub{margin-top:14px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:12px 16px 8px}
+.sub h4{margin:0;font-size:16px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.sub h4::before{content:"";width:10px;height:10px;border-radius:2px;background:var(--c);align-self:center}
+.sub ol{list-style:none;margin:8px 0 0;padding:0}
+.sub li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.5}
+.sub li a{flex:1;min-width:0;text-decoration:none;overflow-wrap:anywhere}
+.sub li a:hover{text-decoration:underline;text-decoration-color:var(--accent);text-underline-offset:4px}
+.sub li span{flex:none;font-size:12px;color:var(--muted);white-space:nowrap}
+.sub li .f{border:1px solid var(--line);border-radius:3px;padding:0 6px}
+.none{margin:26px 0;color:var(--muted)}
+footer{margin-top:40px;padding:20px 0 40px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer p{margin:0 0 6px;max-width:48em}
+@media (max-width:560px){.sub li{flex-wrap:wrap;gap:2px 10px}.sub li a{flex-basis:100%}.share button span{display:none}.share button .s0{display:none}.share button .s1{display:inline;font-weight:700;opacity:1}}
+</style>
+<div class="bar" id="index"><div class="wrap">
+  <div class="chips" id="chips"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="タイトルで探す(例: 数珠、怒り、最澄)" aria-label="タイトルで探す">
+    <select id="fmt" aria-label="動画の種類"></select>
+    <select id="sort" aria-label="並び順"><option value="new">新しい順</option><option value="old">古い順</option></select>
+  </div>
+</div></div>
+<main class="wrap">
+  <div class="where" id="where"></div>
+  <div id="list"></div>
+</main>
+<footer><div class="wrap">
+  <p>2026年12月26日時点のチャンネル動画一覧(497本)のタイトルをもとに分類しました。分野と見出しはタイトルから判断したもので、チャンネル公式の区分ではありません。</p>
+  <p>年はYouTubeの「○年前」表示から求めたおおよその公開年です。動画はすべてYouTubeで開きます。</p>
+</div></footer>
+
+<script>
+const CATS = [{"k": "a", "n": "心をととのえる", "s": "心", "d": "怒り・不安・苦しみなど、日々の気持ちとの付き合い方", "subs": [{"k": "a1", "n": "怒り・恨み"}, {"k": "a2", "n": "不安・後悔・自分との向き合い方"}, {"k": "a3", "n": "苦しみ・無常・老いと病"}, {"k": "a4", "n": "欲・足るを知る"}, {"k": "a5", "n": "感謝・お陰様・ご縁"}, {"k": "a6", "n": "続ける・目標・生き方"}, {"k": "a7", "n": "人との関わり・伝え方"}]}, {"k": "b", "n": "仏教の教え", "s": "教え", "d": "仏教の言葉や考え方を一つずつ学ぶ", "subs": [{"k": "b1", "n": "四諦・無常・無我・縁起"}, {"k": "b2", "n": "布施・施し"}, {"k": "b3", "n": "戒・忍辱・修行の徳目"}, {"k": "b4", "n": "慈悲・菩薩・利他"}, {"k": "b5", "n": "極楽・地獄・念仏"}, {"k": "b6", "n": "お釈迦様・仏様の話"}, {"k": "b7", "n": "仏教のことば・禅語"}, {"k": "b8", "n": "仏教との向き合い方・学び方"}]}, {"k": "c", "n": "お経を知る", "s": "お経", "d": "お経のなりたち、読み方、経典ごとの話", "subs": [{"k": "c1", "n": "お経のなりたち・基礎知識"}, {"k": "c2", "n": "読経のすすめ"}, {"k": "c3", "n": "法華経"}, {"k": "c4", "n": "般若心経・真言・その他の経"}, {"k": "c5", "n": "お経・法要を聴く"}]}, {"k": "d", "n": "天台宗と比叡山", "s": "天台宗", "d": "天台宗の教え、最澄様、比叡山のこと", "subs": [{"k": "d1", "n": "はじめての天台宗"}, {"k": "d2", "n": "最澄様・祖師方"}, {"k": "d3", "n": "比叡山・延暦寺"}, {"k": "d4", "n": "比叡山から発信する言葉"}, {"k": "d5", "n": "一隅を照らす・道心"}, {"k": "d6", "n": "宗派のちがい・神仏習合"}]}, {"k": "e", "n": "坐禅と『天台小止観』", "s": "坐禅", "d": "坐禅の手引書を全21回で読むシリーズと、坐禅のコツ", "subs": [{"k": "e1", "n": "『天台小止観』をよむ(全21回)"}, {"k": "e2", "n": "坐禅のコツ・道具"}]}, {"k": "f", "n": "供養・お葬式・お墓", "s": "供養", "d": "お葬式、法事、お墓参り、亡き人との向き合い方", "subs": [{"k": "f1", "n": "お葬式・戒名"}, {"k": "f2", "n": "お墓・お墓参り"}, {"k": "f3", "n": "供養の心・法事・位牌"}, {"k": "f4", "n": "お盆・施餓鬼・お彼岸"}, {"k": "f5", "n": "故人・死後についての疑問"}]}, {"k": "g", "n": "作法と仏具の疑問", "s": "作法", "d": "数珠、線香、お供え、合掌など、聞きにくい素朴な疑問", "subs": [{"k": "g1", "n": "数珠"}, {"k": "g2", "n": "線香・ローソク・お香"}, {"k": "g3", "n": "お供え"}, {"k": "g4", "n": "袈裟・僧侶の衣"}, {"k": "g5", "n": "合掌・お参りの仕方"}, {"k": "g6", "n": "仏具・お堂"}, {"k": "g7", "n": "食事・精進料理"}, {"k": "g8", "n": "写経"}]}, {"k": "h", "n": "僧侶の日常とお寺", "s": "僧侶とお寺", "d": "僧侶になる道のり、お寺参りの記録、法話を伝える工夫", "subs": [{"k": "h1", "n": "僧侶になる・僧侶の暮らし"}, {"k": "h2", "n": "お寺参り・訪問記"}, {"k": "h3", "n": "法話を伝えること"}, {"k": "h4", "n": "行事・季節"}, {"k": "h5", "n": "vlog・コラボ"}, {"k": "h6", "n": "お知らせ・まとめ"}]}, {"k": "i", "n": "身近な話題から", "s": "話題", "d": "アニメやゲーム、世の中の出来事を仏教の目で見る", "subs": [{"k": "i1", "n": "アニメ・ゲームで読み解く"}, {"k": "i2", "n": "時事・社会の出来事"}]}];
+const VIDEOS = [
+["1dbHZ_IXVPI", "c5", "天台大師和讃 字幕付き〈天台宗 お経〉", 2026, "okyo"],
+["bDq4STFpHY0", "a6", "「即是道場」うまくいかなくても、気づきが修行になる〈天台宗 法話〉", 2026, "howa"],
+["FzkAdbmFhAk", "b1", "なぜ私たちは苦しむのか 「四諦」について〈法話会収録〉", 2026, "howa"],
+["gl-T2z9iuxM", "g1", "宗派が違うお葬式に、自分の宗派の数珠を持っていってもいい？〈サメに説法〉", 2026, "same"],
+["do_S7QrfuKY", "d5", "【法話】一隅を照らす国宝として〈正明寺 写経会より〉", 2026, "howa"],
+["ONdnBCYZ9do", "d3", "比叡山の「不滅の法灯」について", 2026, "howa"],
+["pGBWGi3DmEk", "a6", "人間らしさを守る仕事 人間らしさをほどく仕事〈一口法話〉", 2026, "hitokuchi"],
+["yAdOqV9jCcE", "c2", "僧侶の読むお経の声についてとリスク〈一口法話〉", 2026, "hitokuchi"],
+["DQ54ki-rHL0", "d2", "最澄様と空海様が生き延びたのは奇跡？", 2026, "howa"],
+["5VpiSKPaD-I", "d6", "日本仏教 宗派がたくさんあるのはおかしいのか〈比叡山の大講堂について〉【天台宗 法話】", 2026, "howa"],
+["SOkOvQYq-uQ", "b8", "仏法に依る〈一口法話〉", 2026, "hitokuchi"],
+["hZFFjJ-o7Rw", "a6", "健康寿命と「健康慧命」をのばす〈一口法話〉", 2026, "hitokuchi"],
+["52Cs0cShjBs", "a5", "〈法話〉お陰様 正明寺 写経会にて", 2026, "howa"],
+["h7v8FGjzVUY", "c5", "彼岸会法要（抜粋）令和八年春 正明寺", 2026, "okyo"],
+["F2fUowtxRf8", "b5", "目に見えない世界を信じるか 「念仏修善を業因となし 往生極楽を花報となし 証大菩提を果報となし 利益衆生を本懐となす」〈天台宗 法話〉字幕付き", 2026, "howa"],
+["yQufOfKK9iY", "a5", "良縁と悪縁〈一口法話〉", 2025, "hitokuchi"],
+["oeBjLxX2zbY", "h1", "仏教の学校で何を学ぶのか〈一口法話〉", 2025, "hitokuchi"],
+["o1Q07oAV-zQ", "b7", "仏の道に入りぬれば わが心にぞ たずね入りぬる〈一口法話〉", 2025, "hitokuchi"],
+["YYG0S5AUrDQ", "h3", "ミート坊主を終えて 僧侶の話を聞くということ", 2025, "howa"],
+["POC-qwtT8NY", "h4", "厳かな儀式が菩提心を起こす〈一口法話〉", 2025, "hitokuchi"],
+["M2mVlb2Cy0s", "b7", "「禮」という漢字 ミート坊主告知〈一口法話〉", 2025, "hitokuchi"],
+["vLGRdzZx2X4", "g5", "合掌する姿が供養〈法話〉", 2025, "howa"],
+["YTsh16IGy7E", "a6", "○○の為に が生む力〈一口法話〉", 2025, "hitokuchi"],
+["4n_jbf3tGxE", "h6", "一口法話まとめ【令和7年7月】 したことを忘れる布施／心は縁に託して起こる／仏様の願いと心配事 ほか", 2025, "hitokuchi"],
+["AI4AJsuNjdI", "a6", "石に刻んだ思いが果たされる時〈一口法話〉", 2025, "hitokuchi"],
+["u7AIu0pUHHU", "h3", "H1法話グランプリについて〈一口法話〉", 2025, "hitokuchi"],
+["unWHhIB-QeI", "b7", "吉凶は人によりて日によらず〈2025年11月写経会にて〉", 2025, "howa"],
+["MVkC7cA3370", "h1", "九字護身法の伝法を授かって〈一口法話〉", 2025, "hitokuchi"],
+["gg8ftR-SKPk", "a5", "夫れ心は孤り生ぜず。必ず縁に託して起こる。 〈一口法話〉", 2025, "hitokuchi"],
+["cLNSULJDdWY", "a5", "過去が今に続いている マンドリンの演奏を通じて〈一口法話〉", 2025, "hitokuchi"],
+["GETMgeiuGro", "b2", "てっぽう返しの功徳〈一口法話〉", 2025, "hitokuchi"],
+["8CdOCWGKfqs", "d2", "伝教大師が比叡山に入り そこから世間に出ていった経緯〈一口法話〉", 2025, "hitokuchi"],
+["fWIu76a4hW8", "h1", "「山にすすみ 山を降りる」晋山式を終えて〈一口法話〉", 2025, "hitokuchi"],
+["3hS0DJkJU6Q", "f3", "随心供仏楽 心のままに仏様を供養できる喜び〈法話〉令和7年正明寺秋季彼岸会にて", 2025, "howa"],
+["wwVDv8w_XTA", "h4", "稚児行列で子どもが参加する理由〈一口法話〉", 2025, "hitokuchi"],
+["Q36p71XKj9U", "h6", "なりすましアカウントが増えている話", 2025, "info"],
+["5s6ffIwe8lU", "b5", "臨終のお迎えと孤独「聖衆来迎楽」十楽〈一口法話〉", 2025, "hitokuchi"],
+["Z4j0FMLyIhM", "d3", "大阪万博 比叡山延暦寺 不滅の法灯奉安と天台声明 公演の様子", 2025, "howa"],
+["ooFvgfvurkE", "d5", "道心有るの人を名づけて国宝となす〈一口法話〉", 2025, "hitokuchi"],
+["OhD15fOE8jI", "d3", "万博と不滅の法灯〈一口法話〉", 2025, "hitokuchi"],
+["SnaASsHsW9A", "a4", "目にとっての薬と毒〈一口法話〉", 2025, "hitokuchi"],
+["dPlV5Hd7dQQ", "b6", "〈法話〉仏様の一番の「願い」と「心配事」", 2025, "howa"],
+["O7TBNJhngxY", "a5", "心は必ず縁に託して起こる〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["GCEDal2p99A", "b2", "したことを忘れる布施〈一口法話〉", 2025, "hitokuchi"],
+["LiRgvh_5QNo", "b4", "「縁無き衆生は度し難し」と「皆これ仏子なり」〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["NCSnDrjhgG4", "f3", "衣服の供養「十種供養」〈一口法話〉", 2025, "hitokuchi"],
+["Ollc-Me_lKw", "a7", "「平等」と「公平」？〈一口法話〉", 2025, "hitokuchi"],
+["jKJIcNPB3Bs", "d3", "延暦寺で行われた傳燈相承式に以前参列した時の感想〈一口法話〉", 2025, "hitokuchi"],
+["1zuRnkRm1xY", "f1", "お葬式を任せていただく責任〈一口法話〉", 2025, "hitokuchi"],
+["6-WzeKu0WZI", "a2", "末法を恐れるのはいつも同じ〈一口法話〉", 2025, "hitokuchi"],
+["gG_mP_CI0pA", "b3", "個々の事例を学んで悪を止める〈一口法話〉", 2025, "hitokuchi"],
+["-PStrvwKJZQ", "c2", "一度覚えたお経は心身に刻まれている〈一口法話〉", 2025, "hitokuchi"],
+["tfFBIQnH8IM", "b6", "仏様をお迎えするのに相応しい場所はすでにある〈一口法話〉", 2025, "hitokuchi"],
+["ULDbng96Cuc", "e2", "一日の中に静かに座る時間を持つ〈一口法話〉", 2025, "hitokuchi"],
+["5hRjkmTWK1U", "b7", "一水四見〈一口法話〉", 2025, "hitokuchi"],
+["0GLam74ipw0", "g4", "袈裟を着ける功徳（輪袈裟について）〈一口法話〉", 2025, "hitokuchi"],
+["ZZdDDpV_xoo", "a6", "消しゴムを使わない学校〈一口法話〉", 2025, "hitokuchi"],
+["vKp8G7cPS6A", "a5", "もしかしたら生まれていない命〈一口法話〉", 2025, "hitokuchi"],
+["peDpeHnBPrs", "h6", "万博で「不滅の法灯」7/24お知らせ〈一口法話〉", 2025, "hitokuchi"],
+["7HRLSyyB8fw", "b2", "何気ない思いやりの言葉が一日を変える「言辞施」〈一口法話〉", 2025, "hitokuchi"],
+["te5mO3NjE50", "g7", "精進料理は精進していくための料理である〈一口法話〉", 2025, "hitokuchi"],
+["gQKYJTumoJg", "b4", "慈悲と共感〈一口法話〉", 2025, "hitokuchi"],
+["_qlB16XZbWg", "a6", "おまけの人生〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["4YGrXo3tKL8", "c1", "お経は仏様の口から発した言葉「仏説」〈一口法話〉", 2025, "hitokuchi"],
+["wOzlZopx1kQ", "b6", "仏様を念じて空しく過ごさない「心念不空過」 〈一口法話〉", 2025, "hitokuchi"],
+["06wbM0a-qEE", "b4", "自分を慈しむこと 他者を慈しむこと「自利と利他」〈一口法話〉", 2025, "hitokuchi"],
+["Zoi7ahnRGMA", "d2", "弘法大師以外の大師について〈一口法話〉", 2025, "hitokuchi"],
+["nYMkuPPdvNA", "c1", "どの宗派でもお唱えするお経はあるのか〈一口法話〉", 2025, "hitokuchi"],
+["QgK8XzoGXzo", "b7", "泥中蓮華〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["xGfN1P8239g", "a4", "足るを知る〈一口法話〉", 2025, "hitokuchi"],
+["M28LwvPkEHM", "a4", "欲は際限が無い 箕子の憂い〈一口法話〉", 2025, "hitokuchi"],
+["riMDLNW428Q", "c4", "般若心経の元となった経を訳した三蔵法師〈一口法話〉", 2025, "hitokuchi"],
+["5fNhBgfLqUo", "c4", "光明真言「オンアボキャ…」をとにかく唱えること〈一口法話〉", 2025, "hitokuchi"],
+["0DAKvBezn6A", "b5", "地獄に人が来ないと閻魔様は困るのか〈一口法話〉", 2025, "hitokuchi"],
+["-22xlguT6oQ", "f1", "血脈（けちみゃく）とは何か〈一口法話〉", 2025, "hitokuchi"],
+["Bi1gtRxQDpY", "b7", "セミは夏を知らない〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["Ga47gHNdvXY", "d2", "口に麤言無く、手に笞罰せず、 今我が同法、童子を打たずんば、我が為に大恩なり、 努力めよ、努力めよ〈一口法話〉", 2025, "hitokuchi"],
+["Bn2sXoQgsVs", "h1", "落語家さんと僧侶の正座の思い出", 2025, "howa"],
+["j3PZwBKwHe4", "b7", "これも仏教由来の言葉なの？という法話会へ行きました〈一口法話〉", 2025, "hitokuchi"],
+["RU1cENzkeAA", "f5", "亡くなった人に仏様として幸せに生きてほしい〈一口法話〉", 2025, "hitokuchi"],
+["VImuAMYF7MU", "b8", "「四依」四つの拠り所を正しく持つ〈一口法話〉", 2025, "hitokuchi"],
+["UvZ2-xrM6p0", "b5", "極楽への道は一方通行ではない〈一口法話〉", 2025, "hitokuchi"],
+["PzS6nmvdMlI", "f3", "殊勝な気持ちで向き合えない供養があって良い〈一口法話〉", 2025, "hitokuchi"],
+["oSKPHhD8SOs", "b3", "忍辱行はやせ我慢とは違う〈一口法話〉", 2025, "hitokuchi"],
+["KkpwnVZdYUs", "c4", "般若心経ってなんでいろんな宗派で使われるんですか？〈一口法話〉", 2025, "hitokuchi"],
+["hrIIhO7-CLc", "h2", "本堂の地下で真っ暗闇を歩く戒壇巡りについて〈一口法話〉", 2025, "hitokuchi"],
+["cJpOXs3OOdw", "c1", "お経を漢字に訳した僧侶の思い 鳩摩羅什〈一口法話〉", 2025, "hitokuchi"],
+["D15cABkxK14", "b7", "清涼の境地〈一口法話〉", 2025, "hitokuchi"],
+["B1i7DbwDyWU", "f3", "虫供養をするアース製薬〈一口法話〉", 2025, "hitokuchi"],
+["NEREwQ7Pjig", "h2", "善光寺の六地蔵〈一口法話〉", 2025, "hitokuchi"],
+["YuVg5GHW2_4", "g6", "摩尼車について〈一口法話〉", 2025, "hitokuchi"],
+["ObbkC1syFmo", "g4", "僧侶の衣が作る仏縁 善光寺にお参りした時のこと〈一口法話〉", 2025, "hitokuchi"],
+["-BwTLWTInXE", "f3", "位牌を通して生を感じる〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["M0QuUn5imH4", "a2", "選択を迫られ後悔しながら生きていく〈一口法話〉", 2025, "hitokuchi"],
+["5XN9K07Qt-8", "f1", "検体をされる時にお葬式はどうするんですか？〈一口法話〉", 2025, "hitokuchi"],
+["iOMje_-JdW8", "c4", "涅槃経が「落穂拾い」と言われる理由〈一口法話〉", 2025, "hitokuchi"],
+["CQUEe89cQ-Q", "d5", "それぞれの精一杯の光で周りを照らす「一隅を照らす」〈正明寺 写経会 法話〉字幕付き", 2025, "howa"],
+["sXpM5v-MZ1w", "f2", "年をとってお墓を大切に感じること〈一口法話〉", 2025, "hitokuchi"],
+["1NpwDu1Yb_c", "f3", "供養は誰のためにするかという話〈一口法話〉", 2025, "hitokuchi"],
+["qYRVPvjVG9c", "a4", "手に入れたものをどうして私のものと言えるのか〈一口法話〉", 2025, "hitokuchi"],
+["fOo3c0qhemU", "b7", "「しょっちゅう」という言葉はお経由来〈一口法話〉", 2025, "hitokuchi"],
+["8_SmhxYJdzo", "g4", "僧侶の衣の色は国によって違う〈一口法話〉", 2025, "hitokuchi"],
+["iFxqEC4LZS4", "h4", "お寺の行事の日になると体調が良くなる不思議〈一口法話〉", 2025, "hitokuchi"],
+["sLs2bqqFeOs", "b6", "仏様の名前の漢字に意味はある？〈一口法話〉", 2025, "hitokuchi"],
+["5qjcoeGbltg", "g3", "お供えものは和菓子じゃないといけないんですか？〈一口法話〉", 2025, "hitokuchi"],
+["OyySlloosa0", "c1", "お経の内容を人に教える功徳〈一口法話〉", 2025, "hitokuchi"],
+["mwhgs1zUq2I", "g4", "私が着けられない袈裟〈一口法話〉", 2025, "hitokuchi"],
+["mMONglPBo3I", "b7", "「花眼」のとある解釈〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["ZrLPVYEFUU4", "g4", "袈裟をかける左右について「偏袒右肩」〈一口法話〉", 2025, "hitokuchi"],
+["NucMtEILpOs", "f3", "自分なりの最上の供養〈一口法話〉", 2025, "hitokuchi"],
+["DbdK_niPd9I", "g4", "袈裟ってなに？〈一口法話〉", 2025, "hitokuchi"],
+["mUNWSlUJVgs", "f2", "お墓から見える景色〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["ZBCSxu6z5HU", "a5", "受けている恩恵は無くなって気づく〈一口法話〉", 2025, "hitokuchi"],
+["HFraxXP7XWY", "a3", "一切皆苦のなかの美しさ〈一口法話〉", 2025, "hitokuchi"],
+["yEsJ_LiVm9o", "a3", "いつまでも通い続けられるお店はない「無常」〈一口法話〉", 2025, "hitokuchi"],
+["QB9tVGdJTfg", "g2", "ローソクは施主がつけるか〈一口法話〉", 2025, "hitokuchi"],
+["SipZGEugq8s", "a5", "「有難う」と「無難」〈一口法話〉", 2025, "hitokuchi"],
+["-auW5As0j5Y", "c1", "偈文ってなに？ お経はどうして詩の形式で繰り返し説かれるのか〈一口法話〉", 2025, "hitokuchi"],
+["tL6zyQ59H-k", "a6", "千里の道を歩む〈一口法話〉", 2025, "hitokuchi"],
+["n41ovAHHCx8", "c1", "如是我聞で始まらないお経もありますか？〈一口法話〉", 2025, "hitokuchi"],
+["Ozdc23TiKs0", "b4", "いろんな姿で人と向き合う菩薩の生き方〈一口法話〉", 2025, "hitokuchi"],
+["Mh9-Prkef0M", "c1", "お経の出だし「如是我聞一時」の「一時」とはいつか？〈一口法話〉", 2025, "hitokuchi"],
+["x_Rq-adVHZc", "a6", "喉元過ぎれば熱さ忘れる〈一口法話〉", 2025, "hitokuchi"],
+["mQqmXZVBeFk", "f5", "故人と向き合っていくペースはバラバラ〈一口法話〉", 2025, "hitokuchi"],
+["E-lr7s53hAE", "c1", "お経に出てくる瑞相について〈一口法話〉", 2025, "hitokuchi"],
+["_2gtOprMJDM", "a1", "恨みの棘を奥底に押し込まない〈一口法話〉", 2025, "hitokuchi"],
+["jG7I70F_tfY", "a1", "恨みの心とは何か〈一口法話〉", 2025, "hitokuchi"],
+["-i8p78t2SSA", "a5", "お陰様〈一口法話〉", 2025, "hitokuchi"],
+["UMBbe8dUaHw", "b6", "お釈迦さまの四門出遊 私たちの四門出遊〈一口法話〉", 2025, "hitokuchi"],
+["iAXxJUQEYYQ", "b6", "天上天下唯我独尊 三界皆苦吾当安此〈一口法話〉", 2025, "hitokuchi"],
+["hmBOR-r1mIo", "b3", "桜の花と忍辱行〈一口法話〉", 2025, "hitokuchi"],
+["UWWyRthPHFs", "g2", "頂いたローソクやお線香を積極的に使っていく〈一口法話〉", 2025, "hitokuchi"],
+["GyI8BWV4aHw", "d5", "「一隅を照らす」大切な人と自分を守っていくために〈サメに説法〉", 2025, "same"],
+["C4W3FkzGvDQ", "a5", "「ありがとう」の反対〈一口法話〉", 2025, "hitokuchi"],
+["Hix1XIStKSk", "c1", "お経は誰に向けての言葉がかいてあるのか〈一口法話〉", 2025, "hitokuchi"],
+["9XI3bkI8rIs", "g2", "お線香にのせられた気持ち〈一口法話〉", 2025, "hitokuchi"],
+["1ubrYeNlnfE", "c2", "読経中に僧侶が咳をすること〈一口法話〉", 2025, "hitokuchi"],
+["ZuUV60N45qA", "a3", "諸行無常だから有難い〈一口法話〉", 2025, "hitokuchi"],
+["igD5KVpycGw", "a2", "自分のための時間の使い方が分からない〈一口法話〉", 2025, "hitokuchi"],
+["-vv1qyjz-ik", "a3", "変わらずにあるものを望む心〈一口法話〉", 2025, "hitokuchi"],
+["si5HTg2buzY", "f3", "法事で子どもが騒いでしまったらという不安〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["_9klY_sbviM", "g6", "迷惑な「すす」 有難い「すす」〈一口法話〉", 2025, "hitokuchi"],
+["4jC40Miates", "g5", "お寺っていつ訪ねてもいいんですか？〈一口法話〉", 2025, "hitokuchi"],
+["U5hMiIK7IHA", "f1", "卒業式とお葬式の共通する点〈一口法話〉", 2025, "hitokuchi"],
+["QsqyPLVFQmE", "g3", "お墓参りでお供えものを持って帰ることについて〈一口法話〉", 2025, "hitokuchi"],
+["GguS51u0k9k", "d6", "自分の信仰と家の信仰〈一口法話〉", 2025, "hitokuchi"],
+["Kd2i_QMevlA", "f4", "六波羅蜜と墓参り〈彼岸法話〉", 2025, "howa"],
+["CEqdI0GOe_s", "a3", "心に突き刺さるトゲを知ることから始まる道〈一口法話〉", 2025, "hitokuchi"],
+["UbtbmZE-QNM", "c3", "一念随喜 法華経『法師品』より〈一口法話〉", 2025, "hitokuchi"],
+["wEA-QCfusBM", "b7", "横文字も縦文字も難しい 「随喜」について〈一口法話〉", 2025, "hitokuchi"],
+["vtMccY59u88", "f5", "三途の川についての疑問〈一口法話〉", 2025, "hitokuchi"],
+["R0A6udDfAvc", "a2", "我に執着する「自分らしさ」について〈一口法話〉", 2025, "hitokuchi"],
+["FyMIoBHeIXU", "b6", "私の中にいる仏様〈一口法話〉", 2025, "hitokuchi"],
+["6Hu7peNaF8M", "f5", "死後、会いたくない人と出会うことになりますか？〈一口法話〉", 2025, "hitokuchi"],
+["fE1aeYXYWxs", "f5", "故人は生まれ変わっていますか？〈一口法話〉", 2025, "hitokuchi"],
+["ERqbVRI-GPk", "b3", "2025/3/5 正明寺写経会での法話「諸悪莫作 諸善奉行」（音声のみ）", 2025, "howa"],
+["10f4dxfW4L0", "d6", "徳川家康と東照大権現と薬師如来〈一口法話〉", 2025, "hitokuchi"],
+["PzV11NguGHU", "d6", "日光の輪王寺および東照宮の神仏習合 〈一口法話〉", 2025, "hitokuchi"],
+["F2QqOsGGlmk", "c3", "一つの大きな世界に皆がいる視点「一乗」〈一口法話〉", 2025, "hitokuchi"],
+["ZYe2EfKMnLY", "i2", "カンボジアの地雷を撤去し、未来へ向けて活動する方の話を聞いて〈一口法話〉", 2025, "hitokuchi"],
+["qEiRFB_HpO8", "g4", "僧侶の衣を見てもらう仏縁〈一口法話〉 音声のみ", 2025, "hitokuchi"],
+["5J1cVtL2Zbg", "a5", "きっかけとなる他者の存在〈一口法話〉", 2025, "hitokuchi"],
+["HEignV18yVc", "a7", "分からないから嫌い〈一口法話〉", 2025, "hitokuchi"],
+["eAPONfIMBx8", "b5", "故人は極楽で仏に出会い私たちを救いにくる 「五功徳門」〈一口法話〉", 2025, "hitokuchi"],
+["8BLn7RY6374", "b4", "「海を汲むことを忘れず」菩薩の生き方〈天台宗 一口法話〉", 2025, "hitokuchi"],
+["f5k4Gsld-lc", "d2", "謗を生ずるもまたこれ結縁なり 源信様の逸話〈天台宗 一口法話〉", 2025, "hitokuchi"],
+["An_8cvf-dGQ", "h1", "お寺を支える人たち〈一口法話〉", 2025, "hitokuchi"],
+["4ulWCr0f0BY", "a7", "子どもが大人を導く時もある〈一口法話〉", 2025, "hitokuchi"],
+["9Kv8QTAIaBY", "f1", "葬儀の場で思い出される故人の姿〈一口法話〉", 2025, "hitokuchi"],
+["lAqnFnMrI7w", "b5", "仏様を思い描いて念仏する〈一口法話〉", 2025, "hitokuchi"],
+["tXtDNHLGzZY", "b5", "南無阿弥陀仏の五念門〈一口法話〉", 2025, "hitokuchi"],
+["D-RpdBGtonE", "d5", "「道心」 世渡す僧か、世渡る僧か 源信様への母の手紙 天台宗〈一口法話〉", 2025, "hitokuchi"],
+["_Tqw7dsRWkM", "g2", "電気で光るお線香〈一口法話〉", 2025, "hitokuchi"],
+["ps5UVUvF9i4", "g2", "電気のローソクと火のローソク、それぞれのメリット〈一口法話〉", 2025, "hitokuchi"],
+["ftsaonmpWeU", "b6", "涅槃の日に「自灯明」「法灯明」〈一口法話〉", 2025, "hitokuchi"],
+["3dkQQW1e_uk", "g8", "写経は「上手い」より「丁寧」〈一口法話〉", 2025, "hitokuchi"],
+["in0TO9jBAeY", "h1", "出家をしての変化 名前と剃髪について〈一口法話〉", 2025, "hitokuchi"],
+["0nIo5UgWXRk", "h4", "大般若転読の梵風〈一口法話〉", 2025, "hitokuchi"],
+["k-Qw-GbSJGA", "d6", "神仏習合と天台宗〈一口法話〉", 2025, "hitokuchi"],
+["j4q0dztwcoQ", "h1", "僧侶の名前について〈一口法話〉", 2025, "hitokuchi"],
+["bYZRVou63YQ", "h1", "私の発心〈一口法話〉", 2025, "hitokuchi"],
+["hbPYU7KH1Hk", "b7", "日日是好日〈一口法話〉", 2025, "hitokuchi"],
+["pGqgtEnSZMo", "f3", "亡き人に話しかけることが許される場所〈一口法話〉", 2025, "hitokuchi"],
+["8ro_NK4hfO4", "a7", "相手を知ることは変化を知ること〈一口法話〉", 2025, "hitokuchi"],
+["pV59l2uhUlc", "h1", "僧侶になる過程〈一口法話〉", 2025, "hitokuchi"],
+["O3LLJpF_xng", "h4", "今日を生きているからこそ体験できたことがある 2月2日の節分の日に〈一口法話〉", 2025, "hitokuchi"],
+["JbYyyhlkZi0", "f1", "友引のお葬式について思うところ〈一口法話〉", 2025, "hitokuchi"],
+["f0qVfhlUlJs", "h6", "「ミート坊主」告知 法話、即興法話、写経、ベストショットを遺影に", 2025, "info"],
+["_Cn38g_8u0M", "f3", "六根そろった供養〈一口法話〉", 2025, "hitokuchi"],
+["8fHsdq5MGTw", "d6", "僧侶を見かけると宗派がついつい気になってしまう話", 2025, "howa"],
+["pmGKuZw8iaA", "b7", "寒さになりきる〈一口法話〉", 2025, "hitokuchi"],
+["Rn8LLOyPWu0", "b8", "知識の大切さ、物知りで止まらないこと〈一口法話〉", 2025, "hitokuchi"],
+["D2lTsPnhVnI", "b8", "仏教の面白さってなに？「心との向き合い方」〈一口法話〉", 2025, "hitokuchi"],
+["n8mq6Jx_5n4", "b3", "柔和忍辱の衣を心に〈一口法話〉", 2025, "hitokuchi"],
+["24gR6rzf63o", "a6", "どんどん強くなる癖を弱める〈一口法話〉", 2025, "hitokuchi"],
+["3Ws4LmpZy9U", "b8", "修行って何をする？ 何をもって修行とするか〈一口法話〉", 2025, "hitokuchi"],
+["fgJRz_Wuxg8", "a3", "思うようにならないに向き合う「仏教の物差し」と「社会の物差し」〈一口法話〉", 2025, "hitokuchi"],
+["r9zJb-BAMic", "b7", "「一花開けて四方の春」春に気づいた時、世界は春になる〈一口法話〉", 2025, "hitokuchi"],
+["CsPCtxN4888", "f5", "亡くなった方が浮かばれていないという心配〈一口法話〉", 2025, "hitokuchi"],
+["ZB-rxI0W00s", "a4", "得られなければ苦しい、得られても苦しい〈一口法話〉", 2025, "hitokuchi"],
+["iQ6LJygunQY", "g5", "道端の仏様に手を合わせてはいけませんか？〈一口法話〉", 2025, "hitokuchi"],
+["UN8rR2I0tq4", "a6", "無駄と思えるものにいかに向き合うか〈一口法話〉", 2025, "hitokuchi"],
+["SEkzrTyY0Fc", "d1", "天台座主猊下のお説きになる六行〈一口法話〉", 2025, "hitokuchi"],
+["yqv1wMkG7qQ", "b5", "天人の儚い楽しさを例えるなら〈一口法話〉", 2025, "hitokuchi"],
+["SjUVnGSR0H4", "c4", "般若心経で舎利弗尊者が教えを受けていることについて 内に菩薩行を秘す〈一口法話〉", 2025, "hitokuchi"],
+["vm8JT5nvLmE", "a1", "相手の事情を知らず、自分の中の幻想に怒る〈一口法話〉", 2025, "hitokuchi"],
+["M4i_lXlx_yw", "d4", "比叡山から令和七年に発信する言葉「繋紡心」について 仏様の心は気付いた時にそこにある〈天台宗 法話〉", 2025, "howa"],
+["yL6PRf0FE90", "d2", "恵心僧都 源信様の秀才話 どうして十（とお）にだけ「つ」がつかない？〈一口法話〉", 2025, "hitokuchi"],
+["Ytcnd9qvdaE", "f3", "この世界は生きている人だけのものではない〈一口法話〉", 2025, "hitokuchi"],
+["JEB4D_U1Wzc", "c3", "お経を大事にする人は全ての行動が仏様の教えに順じる『法華経』法師功徳品〈一口法話〉", 2025, "hitokuchi"],
+["41Uo2gUJaJ0", "f2", "お墓参りの最中、亡くなった人の存在はどこに現れているのか〈一口法話〉", 2025, "hitokuchi"],
+["9xGy4JSC2Tw", "c2", "お経とリラクゼーション〈一口法話〉", 2025, "hitokuchi"],
+["kB6wmp37ODE", "b6", "その人の病に応じて薬を与える説法「応病与薬」〈一口法話〉", 2025, "hitokuchi"],
+["ZCegY1Y38vc", "a3", "「みんな死なんかったらええのにねえ」〈一口法話〉", 2025, "hitokuchi"],
+["9CKeTBaaaGI", "e2", "肩甲骨と座禅「調身」〈一口法話〉", 2025, "hitokuchi"],
+["exXk41D6SHM", "g1", "数珠を擦ることについての注意点", 2025, "howa"],
+["n0EKfojvALs", "a6", "一緒に歩むからこそ継続して遠い道のりも進める〈一口法話〉", 2025, "hitokuchi"],
+["CctRs3f_Ex0", "d2", "教えが伝わった奇跡 最澄様と空海様の志〈一口法話〉", 2025, "hitokuchi"],
+["lasVUotfZAw", "b4", "未来の果てまで誰かの幸せを祈る 菩薩道〈一口法話〉", 2024, "hitokuchi"],
+["OPbyMdndPd4", "g3", "故人の好きなものをお供えしてみる〈一口法話〉", 2024, "hitokuchi"],
+["Bchn3AiXLsc", "f3", "四十九日までの一週間ずつの法要をしてなぜ良かったのか〈一口法話〉", 2024, "hitokuchi"],
+["uMYL6xNe6Ro", "g6", "木魚が魚である理由〈一口法話〉", 2024, "hitokuchi"],
+["rB6kDB4Z4vs", "c1", "必要としている経文は探すのではなく現れる〈一口法話〉", 2024, "hitokuchi"],
+["aGp22gm1UeE", "b1", "自然にも機械にも命 山川草木悉皆成仏〈一口法話〉", 2024, "hitokuchi"],
+["LJ-isGdctZw", "a1", "広まりにくい喜び、広まりやすい怒り〈一口法話〉", 2024, "hitokuchi"],
+["Hq8hc6uCyAw", "c3", "如来の使いとして生まれた因縁 『法華経』法師品〈一口法話〉", 2024, "hitokuchi"],
+["Ny5oNQE1DBQ", "a7", "気持ちが大事、伝え方も大事〈一口法話〉", 2024, "hitokuchi"],
+["mHoHYzzLXr4", "a2", "忙しいと心が亡くなる〈一口法話〉", 2024, "hitokuchi"],
+["XAQvSi5k9Ew", "a1", "現代社会は怒りやすい環境〈一口法話〉", 2024, "hitokuchi"],
+["40Kqu675cLo", "a7", "やるべきことの合間の雑談が居場所を作る〈一口法話〉", 2024, "hitokuchi"],
+["8jFTwN0haFs", "f1", "お葬式が重なる時に思うこと〈一口法話〉", 2024, "hitokuchi"],
+["eDp0sDT0taw", "g6", "僧侶の使う扇子の意外な役割〈一口法話〉", 2024, "hitokuchi"],
+["YQHRzekNRhk", "b8", "哲学か実践か、歩みか救いか 仏教の二層構造〈一口法話〉", 2024, "hitokuchi"],
+["HdGy_BqCkpA", "f1", "戒名を授かることは仏様の弟子となること〈一口法話〉", 2024, "hitokuchi"],
+["CydcQUQOWIg", "g1", "自分の数珠の素材を知っていますか？〈一口法話〉", 2024, "hitokuchi"],
+["1KBdsW_BhEg", "a1", "遅れた新幹線で穏やかにいられた理由 仏様を尊ぶ功徳〈2024/11/24ミート坊主 法話 冒頭〉", 2024, "howa"],
+["bdp7lmpNLvo", "c2", "読経する僧侶、後ろから見るか？前から見るか？〈一口法話〉", 2024, "hitokuchi"],
+["VFXyynGghEo", "b2", "財施法施の功徳の限り有ること無ければ〈一口法話〉", 2024, "hitokuchi"],
+["EV_bF3DAuEw", "g7", "様々な精進潔斎について〈一口法話〉", 2024, "hitokuchi"],
+["rZXCpE3cUFM", "h4", "お寺と銀杏〈一口法話〉", 2024, "hitokuchi"],
+["-UJv7fovTjU", "b3", "優しい嘘は許されますか？「不妄語」〈一口法話〉", 2024, "hitokuchi"],
+["kIXRYW9YX38", "f3", "施主と僧侶が共に祈る〈一口法話〉", 2024, "hitokuchi"],
+["FGEMVwBANBA", "c1", "天台大師の「霊山同聴」 お経に出会ったことの意味〈一口法話〉", 2024, "hitokuchi"],
+["899jxdyunlE", "b3", "なにも言えなくなる前に （不妄語）〈一口法話〉", 2024, "hitokuchi"],
+["Nc3ZsmrUhzA", "a2", "心の夏時間を持って穏やかに生きる〈一口法話〉", 2024, "hitokuchi"],
+["IBj8Bo-dy2s", "h1", "僧侶として育てていただく 縁起 〈一口法話〉", 2024, "hitokuchi"],
+["ASbtpUR9l9c", "a2", "過ぎた時間は短く、未来は違うと思うなら、あなたは等しいものを等しくないと考えている〈一口法話〉", 2024, "hitokuchi"],
+["GVxVU2NiWAA", "a5", "誰かが生きられなかった一日を生きている〈一口法話〉", 2024, "hitokuchi"],
+["Bg2nQLnIfYs", "e2", "坐禅の功徳 坐禅は安楽の法門〈一口法話〉", 2024, "hitokuchi"],
+["WdSR9fywA2c", "b8", "修行をあまりに特別視しない〈一口法話〉", 2024, "hitokuchi"],
+["b4Jms5QyzcI", "g3", "お供物をいつ下ろすか？ お下がりをいただくことについて〈一口法話〉", 2024, "hitokuchi"],
+["IJEDUikWRV8", "b8", "学ぶほど分からなくなる〈一口法話〉", 2024, "hitokuchi"],
+["GQhUMMpksFw", "c2", "読経が健やかな習慣となる〈一口法話〉", 2024, "hitokuchi"],
+["BKmu1ji9cks", "g5", "お参りの仕方 お地蔵様の真言を唱えてみる〈一口法話〉", 2024, "hitokuchi"],
+["HA9Y20E2ozo", "h1", "僧侶は字が上手いのか", 2024, "howa"],
+["k0QJq8AHSBQ", "b5", "閻魔様とお地蔵様が同じならお地蔵様が舌を抜くのかという疑問〈一口法話〉", 2024, "hitokuchi"],
+["1TwTA7nJZ_s", "g5", "道端のお地蔵様に気づいたときに感じること〈一口法話〉", 2024, "hitokuchi"],
+["J7x6bIq4NTo", "b5", "極楽浄土が美しい理由〈一口法話〉", 2024, "hitokuchi"],
+["KTrlk7nmX9s", "b5", "嘘をついたら舌を抜かれる〈一口法話〉", 2024, "hitokuchi"],
+["6QO-i03gWq4", "c1", "仏様のお説法は長いけれども短い「食頃」〈一口法話〉", 2024, "hitokuchi"],
+["E01avRgC5H0", "b5", "極楽往生を求める力（因）と応える力（縁）〈一口法話〉", 2024, "hitokuchi"],
+["-F3xSJYvthY", "b5", "「倶会一処」待ってくれる人がいるから寂しくない〈一口法話〉", 2024, "hitokuchi"],
+["R4FqdS182cw", "a3", "月の満ち欠けは立ち止まった人だけが気づく「諸行無常」〈一口法話〉", 2024, "hitokuchi"],
+["A30riQvgCdQ", "b8", "他人の宝を数えるだけの仏道にしない〈一口法話〉", 2024, "hitokuchi"],
+["wk0Kx5gBS9k", "c1", "お経に出てくる数字は桁違い〈一口法話〉", 2024, "hitokuchi"],
+["eJajSoarPZo", "a2", "変わらぬ祈りが心の拠り所となる〈一口法話〉", 2024, "hitokuchi"],
+["x2E8_JpIVuQ", "b3", "お寺に住む者は世間に見られている「律」〈一口法話〉", 2024, "hitokuchi"],
+["o71RtfyeXT4", "g2", "お清めのためのお香〈一口法話〉", 2024, "hitokuchi"],
+["ow31-IUN4Ic", "f3", "心が同じ方を向いたときの法要〈一口法話〉", 2024, "hitokuchi"],
+["iQ42LtLMHk8", "g7", "何のために食事をしましたか？〈一口法話〉", 2024, "hitokuchi"],
+["gx05NlH85vs", "g5", "所作を通して自分を知る〈一口法話〉", 2024, "hitokuchi"],
+["uYnQ7LauTY0", "b3", "戒律の戒とどのように向き合うか〈一口法話〉", 2024, "hitokuchi"],
+["t-6o8VHaF3o", "h2", "お寺へ行く道に迷う〈一口法話〉", 2024, "hitokuchi"],
+["qqZBe1ZnECs", "g6", "お堂の明るさと空気について〈一口法話〉", 2024, "hitokuchi"],
+["O4lInevntJ0", "d3", "雨の比叡山参りも良きご縁〈一口法話〉", 2024, "hitokuchi"],
+["VVhis5_rH7M", "b3", "仏道実践は身になっているのか？（無表色・戒体）〈一口法話〉", 2024, "hitokuchi"],
+["h37knRxKVAI", "g2", "お供えしたお香を聞く〈一口法話〉", 2024, "hitokuchi"],
+["Im483iHuDS4", "c3", "わずかな行動も仏の使い「法華経の如来使」〈一口法話〉", 2024, "hitokuchi"],
+["59_wgsSucD0", "h2", "餘慶寺へお参りして感じたこと〈一口法話〉", 2024, "hitokuchi"],
+["J2_gw_fF4Tw", "g7", "食の来由をたずねる〈一口法話〉", 2024, "hitokuchi"],
+["oIwWzitf7t0", "g7", "食事の時に袈裟を外すかどうか 食事は修行〈一口法話〉", 2024, "hitokuchi"],
+["bzO3TLbYfCE", "g3", "その人が好きだったものをお供えしてみる〈一口法話〉", 2024, "hitokuchi"],
+["582g9286WZc", "b1", "自相の境・共相の境、物事をどのように見ているか〈一口法話〉", 2024, "hitokuchi"],
+["xnDwsVfdJpY", "h2", "他の地域の天台声明を聞いて感じたこと〈一口法話〉", 2024, "hitokuchi"],
+["1UcDkIvxZHQ", "h2", "仏舎利を礼拝する 「日泰寺（にったいじ）」〈一口法話〉", 2024, "hitokuchi"],
+["QWSHjcBUU6g", "a2", "心が抱えるエネルギー問題〈ショート法話〉", 2024, "short"],
+["VL01ZGEH1jE", "g2", "僧侶が仏壇の前でお経を読む時、ローソク線香は誰がつける？〈一口法話〉", 2024, "hitokuchi"],
+["XXLWAoS2wwk", "a1", "怒りは凡夫の娯楽〈ショート法話〉", 2024, "short"],
+["Dor8iD5s8pQ", "a5", "お陰様のいのち 「命」と「いのち」〈一口法話〉", 2024, "hitokuchi"],
+["rH5CNtSj_8M", "f3", "先祖になっていく〈一口法話〉", 2024, "hitokuchi"],
+["_Tgrcz-GnKc", "b1", "「四諦」煩悩は苦を招き集める〈一口法話〉", 2024, "hitokuchi"],
+["9GILDh2Tox0", "b3", "〈不悪口〉読経の間は口だけは仏様〈一口法話〉", 2024, "hitokuchi"],
+["YqfNR9HnfGs", "b5", "極楽をこの世界につくるお寺 五妙境界楽〈一口法話〉", 2024, "hitokuchi"],
+["VqNEbcDpsx8", "a3", "みんな老いて病になるからこそ…〈一口法話〉", 2024, "hitokuchi"],
+["jRPi2LKb6wY", "d5", "道心について 「国宝とは何物ぞ、宝とは道心なり。 」〈一口法話〉", 2024, "hitokuchi"],
+["1plAAaciNds", "g5", "心の中にお寺を入れるお参り〈一口法話〉", 2024, "hitokuchi"],
+["9s4oK2Vn-fc", "a7", "他人を変えるのではなく自分を変えるという意味〈一口法話〉", 2024, "hitokuchi"],
+["ztcARD9Z4c0", "c2", "読経は何よりの供養になる〈一口法話〉", 2024, "hitokuchi"],
+["yeamFXoG8c0", "g4", "個人的に美しいと思った僧侶の衣〈一口法話〉", 2024, "hitokuchi"],
+["fzwDmMZN8cw", "g5", "仏事の作法は一定ではない〈一口法話〉", 2024, "hitokuchi"],
+["wiOlhbPGWW4", "d6", "信仰の違いではなく共通するこころを感じる〈一口法話〉", 2024, "hitokuchi"],
+["lgxckq7zlxU", "f1", "道で霊柩車を見かけたら何かしますか？〈ショート法話〉", 2024, "short"],
+["522ce0u8Cjo", "h6", "10月 法話のお知らせ2箇所〈日泰寺〉〈餘慶寺〉", 2024, "info"],
+["BatHF-s68vU", "f4", "お彼岸に大切にする心〈一口法話〉", 2024, "hitokuchi"],
+["5V8aOPeXbRo", "d2", "伝教大師最澄様の御廟をお参りして感じること〈一口法話〉", 2024, "hitokuchi"],
+["4Y0mD8fDlhQ", "c2", "朝にお経はどれを読むのがいいですか？〈一口法話〉", 2024, "hitokuchi"],
+["LO0_hd3PC_Y", "a2", "ポジティブになれないんですがどうしたらいいですか？〈一口法話〉", 2024, "hitokuchi"],
+["aZATq7_ZrF0", "h1", "くぐってはいけない玄関 修行道場の前から〈一口法話〉", 2024, "hitokuchi"],
+["L-64ari6nwI", "c2", "お経は意味が分からなくてもありがたい〈一口法話〉", 2024, "hitokuchi"],
+["b64R854WBqk", "c2", "読経を大きな声でする功徳〈一口法話〉", 2024, "hitokuchi"],
+["3Yty3FAQGks", "b6", "月の兎とお釈迦様の話〈一口法話〉", 2024, "hitokuchi"],
+["ZevB1UVAnsk", "a3", "モチベーションを上げる「諸行無常の捉え方」 〈お知らせ〉", 2024, "howa"],
+["gFgi4s1z2m4", "d3", "比叡山は修行の山〈一口法話〉", 2024, "hitokuchi"],
+["9eKcJLQstyc", "f1", "遺影に望む姿は本人と家族とで違う時がある〈ショート法話〉", 2024, "short"],
+["8UJIXAWqHQ8", "d1", "天台宗のお寺に共通する法華経のこころ〈一口法話〉", 2024, "hitokuchi"],
+["R8QaD5HjtaM", "h2", "信仰の熱を感じ取るお寺参り〈一口法話〉", 2024, "hitokuchi"],
+["CwXJl7dglAM", "b1", "米一粒の仏様 草木国土悉皆成仏〈一口法話〉", 2024, "hitokuchi"],
+["e3gzG1MGJoE", "a3", "「四苦八苦」分っていてもどうしても出来ない状況がある〈一口法話〉", 2024, "hitokuchi"],
+["L0WLq6cbnJ8", "a3", "誰もが「ままならぬこと」に巻き込まれる〈一口法話〉", 2024, "hitokuchi"],
+["hwkcPT3GMtw", "a4", "快楽とは苦痛を水で薄めたようなものである〈ショート法話〉", 2024, "short"],
+["pZrYKeiMvak", "b8", "本を繰り返し読むことの意義〈一口法話〉", 2024, "hitokuchi"],
+["YbxUOhzZyOg", "b1", "苦しみのメカニズム〈一口法話〉", 2024, "hitokuchi"],
+["gNY0viKs1As", "f2", "お墓の場所は個人情報 安心なお参りのために〈一口法話〉", 2024, "hitokuchi"],
+["i5aCq6vEfto", "f5", "亡くなった旦那さんが夢に現れたおばあちゃんの一言「心強いな」〈一口法話〉", 2024, "hitokuchi"],
+["ZwbK_Ol5214", "f5", "大切な人が夢に出てくれる理由は昔から様々言われている〈一口法話〉", 2024, "hitokuchi"],
+["KCHoiRKZQ48", "c1", "お経は経糸（たていと）、人は緯糸（よこいと）「道を弘むるは人に在り」〈一口法話〉", 2024, "hitokuchi"],
+["vLcDnIBfBOw", "h3", "被災地での法話は適切か 〈一口法話〉", 2024, "hitokuchi"],
+["BJ2JJ4kIRek", "d2", "最澄様の直筆文書を見て感じたこと 経は「たていと」〈一口法話〉", 2024, "hitokuchi"],
+["s8ZrWNYbVOA", "b1", "本人の努力に条件が重なって奇跡と呼ばれる 因縁生起〈一口法話〉", 2024, "hitokuchi"],
+["vJN3M_b7IvA", "b2", "無財の七施 房舎施の実践は難しい〈一口法話〉", 2024, "hitokuchi"],
+["LyB2ozoa1tk", "h3", "炎天下で長々と法話をしてしまった思い出 法施〈一口法話〉", 2024, "hitokuchi"],
+["Vm638uZGEFk", "a2", "不安な未来 後悔の過去 今を生きるのは難しい 注射のたとえ〈一口法話〉", 2024, "hitokuchi"],
+["hjppUR65CpY", "f2", "お墓に水をかけて供養する功徳 施餓鬼 〈一口法話〉", 2024, "hitokuchi"],
+["hxcBP1dJwHM", "b5", "南無阿弥陀仏は幸せを願う言葉〈一口法話〉", 2024, "hitokuchi"],
+["rtYIcBs2zGQ", "g5", "合掌はお経の間いつするのが良い？〈一口法話〉", 2024, "hitokuchi"],
+["Bt4x26JGgM0", "f3", "〇〇家先祖代々の位牌は祀ったほうがいいの？〈一口法話〉", 2024, "hitokuchi"],
+["InnXdlr6SIs", "f4", "先祖供養をしたいのにどうして施餓鬼をするんですか？〈一口法話〉", 2024, "hitokuchi"],
+["efWCxO19B_Y", "f4", "施餓鬼における錫杖の役割〈一口法話〉", 2024, "hitokuchi"],
+["3uwFu-LflXA", "f4", "皿を分かち合うお盆（施し）〈一口法話〉", 2024, "hitokuchi"],
+["pnNEgMp6mjE", "h6", "朝法話まとめ8/6〜8/12 ゆるりと聴聞してください 天台宗正明寺", 2024, "info"],
+["bYwoia0T2Ik", "g1", "数珠の珠はどうして108個あるのか？〈令和五年 正明寺 天台大師講にて〉", 2024, "howa"],
+["MFB31fXzOBQ", "h6", "朝法話まとめ 7/31〜8/5 ゆるりと聴聞してください 天台宗正明寺", 2024, "info"],
+["BthYeqgI8Eo", "a5", "縁を知って力にする〈サメに説法〉", 2024, "same"],
+["_QoO8Z2g3Fk", "g2", "香りに乗せて気持ちを伝える〈サメに説法〉", 2024, "same"],
+["Y_v01PtAktQ", "b8", "仏教の譬喩（例え話）をどう受け取るか「冷暖自知」〈サメに説法〉", 2024, "same"],
+["V0zhswq3bkQ", "g2", "お焼香は何のためにするのかをお経文から学ぶ〈サメに説法〉", 2024, "same"],
+["Bg81UXr_xjY", "b4", "余生としない利他の生き方〈サメに説法〉", 2024, "same"],
+["S77Q1E-FnDg", "i2", "何にでも評価がつく時代に情報と向き合う（法要前の法話の導入話）", 2024, "howa"],
+["0nKuXzgwkbo", "a6", "物事を続けていく時のコツ「久行について」 比叡山の修行の時に感じたこと〈サメに説法〉", 2024, "same"],
+["wez2mdSraUw", "a2", "心の波を鎮める方法", 2024, "howa"],
+["2f5DGCMYsuk", "e1", "天台宗の「空・仮・中」の三観について 証果『天台小止観』をよむ 21〈サメに説法〉", 2024, "same"],
+["HuW3v5LbTdM", "b6", "花まつりの法話③ 六道の迷いの心から仏の心へと向かう", 2024, "howa"],
+["M-F25X1d__g", "b6", "花まつりの法話② お釈迦様が生まれて7歩歩かれた逸話について", 2024, "howa"],
+["ctczojtcL4A", "b6", "花まつりの法話① 甘茶をかけたり象を引いたりする逸話について", 2024, "howa"],
+["SAJs-yZQbcA", "f2", "お墓に込められた願い", 2024, "howa"],
+["bQgheMDL9Jg", "a1", "怒りを成功体験としない", 2024, "howa"],
+["Extw__R7uIE", "a6", "荒行をした僧侶から出てきた言葉を味わう〈サメに説法〉", 2024, "same"],
+["QnuLRefeLlg", "e1", "病患を通して行動習慣を見つめ心を観じる 治病患『天台小止観』をよむ 20〈サメに説法〉", 2024, "same"],
+["l_RXi89t38M", "a4", "「我利我利」ガリガリの心になっていませんか？", 2024, "howa"],
+["sABEGEQQMgI", "d4", "「忠恕」偏らずしなやかな心で相手を思いやる 比叡山から令和六年に発信する言葉〈字幕付き〉", 2024, "howa"],
+["SYQZNCTEo3g", "g5", "天台宗の合掌は法華経の大切な教えを示す〈サメに説法〉", 2024, "same"],
+["bUW_15tUyZQ", "c3", "自我偈について『法華経』解説〈令和五年春季彼岸会にて〉", 2024, "howa"],
+["EjOS3dWKHiM", "f3", "仏前に座ると供養の心が起こってくる〈サメに説法〉", 2023, "same"],
+["RcT1Hh9ChV4", "e1", "座禅止観を進めると襲ってくる魔物に気をつける 覚知魔事『天台小止観』をよむ 19〈サメに説法〉", 2023, "same"],
+["mn3WxjTDAyw", "b1", "成功した時は自分の成果 失敗した時は他人のせい 「因縁の切り取り」〈サメに説法〉", 2023, "same"],
+["nN_RVOYn2kc", "d2", "因縁の重なりが今を作る 比叡山に教えを残した志〈サメに説法〉", 2023, "same"],
+["CXD5c5rhvRE", "d5", "自らの灯を守るからこそ周りを照らすことができる 。「一隅を照らす」の一隅の大切さ〈サメに説法〉", 2023, "same"],
+["GrbJcumhwqQ", "e1", "座禅止観を進めると起こる「良い反応」と「罠」 善根発相『天台小止観』をよむ 18〈サメに説法〉", 2023, "same"],
+["B3qMdnQEaAM", "g1", "数珠についてのお話 「カウンター」「108の珠」", 2023, "howa"],
+["v8xHFOnqD3g", "b2", "〈法話〉仏教がどうして「見返りを求めない」ことを大事にするか", 2023, "howa"],
+["wXvgqa3aaiM", "e1", "何をしている時にも、何ものに対しても心と向き合う 歴縁対境『天台小止観』をよむ 17 〈サメに説法〉", 2023, "same"],
+["BgcX5jXpD-s", "d3", "自然と向き合い仏を観じる 牧野富太郎と千日回峰行から〈サメに説法〉", 2023, "same"],
+["c0ZnQmnNVCQ", "b6", "〈お題ショート法話〉観音様に届ける「声」", 2023, "short"],
+["KmU2_i9ei6U", "b1", "無我・空についてのお経に出てくる物語２つ〈サメに説法〉", 2023, "same"],
+["pRiaYv7CcdU", "a6", "〈お題ショート法話〉心を込める時に大事なものは心じゃない", 2023, "short"],
+["l_FtUeNnSPY", "e1", "座禅中の心の状態に合わせて行う瞑想『天台小止観』をよむ 16 〈サメに説法〉", 2023, "same"],
+["b3-hvRX2Rvw", "a1", "ネットの誹謗中傷から比叡山で出家したお話を聞いて「徳をもって恨みに報いる」〈サメに説法〉", 2023, "same"],
+["On3jsOBROic", "f3", "お酒とお寺の不思議な関係 供養のあり方", 2023, "howa"],
+["9nWyx9pisWc", "d3", "比叡山の大護摩へお参りしてきたお話〈サメに説法〉", 2023, "same"],
+["cAsmBVaYWEk", "h3", "【ラジオ】その場で出されたお題で即興で話す法話会（仏教用語禁止）のお手伝いに行ってきました", 2023, "howa"],
+["GzB6BMR9MI0", "a6", "四弘誓願 目標は「めじるし」〈サメに説法〉", 2023, "same"],
+["I25XwEku0gM", "e1", "心とは何か 「正観」『天台小止観』をよむ 15 〈サメに説法〉", 2023, "same"],
+["AqNPcK-l_GU", "a7", "人それぞれ、そのときどき、適切な距離感〈サメに説法〉", 2023, "same"],
+["8sjXMyDJm1o", "f5", "涅槃の日に 亡くなった方の存在を感じること【サメに説法】", 2023, "same"],
+["TxMpF8Z5j5M", "c2", "「散心の読経」お経は上手い下手よりも… 【サメに説法】", 2023, "same"],
+["Ig30CEcOWTc", "e1", "悪心を治す瞑想法5つ「対治観」『天台小止観』をよむ14〈サメに説法〉", 2023, "same"],
+["hAZUz7X9ucI", "d4", "【字幕】真心とは、弱き心も強き心も全て認めた心「開発真心」比叡山令和5年の言葉【天台宗 法話】", 2023, "howa"],
+["OqBykmsT1vA", "c5", "【お経】般若心経（天台宗）末僧龍誠さんの太鼓演奏と共に", 2023, "okyo"],
+["_Lb-ON4C--o", "e1", "心の波立ちを止める瞑想法3つ『天台小止観』をよむ13〈サメに説法〉", 2023, "same"],
+["rqGlUGBS3Ao", "d3", "繰り返しの中で見える世界 千日回峰行 酒井雄哉大阿闍梨の著書を読んで〈サメに説法〉", 2022, "same"],
+["io-KJvT-X3I", "e1", "正修行の流れ『天台小止観』をよむ12〈サメに説法〉", 2022, "same"],
+["SbVF34hVWFw", "h5", "書写山円教寺のもみじ祭りと声明公演の１日", 2022, "vlog"],
+["KjbUjFukOTA", "b3", "相手を認める忍辱行〈サメに説法〉", 2022, "same"],
+["fUKQC-ZE9U4", "d1", "天台宗は法華経を大切にする教え〈サメに説法〉", 2022, "same"],
+["RsDeRD8rZdg", "e1", "歩む道が通じているという安心があるから進んでいける 行五法(方便行)『天台小止観』をよむ⑪〈サメに説法〉", 2022, "same"],
+["yzkN0fAp258", "d1", "天台宗の道を歩むとは〈サメに説法〉", 2022, "same"],
+["R3PiIsEIuC4", "f4", "お彼岸の過ごし方〈サメに説法〉", 2022, "same"],
+["PKRd9ytQ4u8", "h6", "矢田のおかげん法話LIVE！＜お知らせ＞", 2022, "info"],
+["vsd8pFYeKx4", "b2", "〈天台宗 法話〉施しの夏 心の居場所", 2022, "howa"],
+["hkf59kB9Tys", "e1", "身・息・心をととのえる 天台宗の座禅法『天台小止観』をよむ⑩〈サメに説法〉", 2022, "same"],
+["UxNJ8-SIdx4", "g1", "マイ数珠紹介（天台宗）＜サメに説法＞", 2022, "same"],
+["NUREVRuVdko", "e1", "座禅止観の前に食と睡眠を調(ととの)える『天台小止観』をよむ⑨〈サメに説法〉", 2022, "same"],
+["-Qggj461cXo", "h5", "住職としてYouTuberをされているその思いを話していただきました＜仏教エンタメ大寺院 コラボ＞", 2022, "vlog"],
+["BqtQBbwNOUc", "a2", "これまでの行いに自信をもって 自己肯定感〈サメに説法〉", 2022, "same"],
+["BqCiGRNSBnA", "e1", "自らの歩みを妨げる「疑い」について 「睡眠蓋」「掉悔蓋」「疑蓋」 棄五蓋 『天台小止観』をよむ⑧〈サメに説法〉", 2022, "same"],
+["jUuDZRv22PI", "e1", "瞑想・坐禅止観を妨げる5つのフタ「貪欲蓋」「瞋恚蓋」 棄五蓋 『天台小止観』をよむ⑦〈サメに説法〉", 2022, "same"],
+["3qELE7T_FVo", "b8", "仏様・仏教とはどういった存在か〈サメに説法〉", 2022, "same"],
+["y3BqmYbuK7c", "d6", "浄土真宗のお寺の法座に天台宗僧侶がお参りした感想", 2022, "howa"],
+["-uUbq4QGGVM", "e1", "欲の奴隷とならないために 呵五欲『天台小止観』をよむ⑥〈サメに説法〉", 2022, "same"],
+["qPuRj14Hpvk", "e1", "静かな場所・落ち着く場所・仲間のいる場所。それって○○？「閑居静処」「息諸縁務」「近善知識」『天台小止観』をよむ⑤〈サメに説法〉", 2022, "same"],
+["TWH5EFe9kPY", "h6", "お知らせです", 2022, "info"],
+["r1MNqq80OvA", "e1", "蓄えを誇り、ステータスとしない 衣食具足 『天台小止観』をよむ④〈サメに説法〉", 2022, "same"],
+["oT7t3eLO8yw", "i2", "他人に打ち勝つのではなく自己を調える〈世情の不安に抗う〉", 2022, "howa"],
+["t4bEg4t-vfo", "i1", "「千と千尋の神隠し」と仏教の考察 6つ目の駅で降りる 六道とは〈サメに説法〉", 2022, "same"],
+["lJfGSqAhgkU", "e1", "こころを浄くたもつ教え 七仏通戒偈・懺悔 持戒清浄『天台小止観』を読む③ 〈サメに説法〉", 2022, "same"],
+["YgHghpcN6vw", "e1", "智慧を起こし慈悲とともに生きる道が止観 『天台小止観』を読む②〈サメに説法〉", 2022, "same"],
+["K5YMGFVbp2c", "e1", "天台宗は法華宗であり止観宗です『天台小止観』を読む① 〈サメに説法〉", 2022, "same"],
+["gdYX2tJce-4", "d4", "〈天台宗 法話〉2021年に比叡山から発信した言葉 自他同心について〈忘己利他〉", 2022, "howa"],
+["lW3qWbDA7YQ", "g8", "写経について 天台宗僧侶の立場から解説〈サメに説法〉", 2021, "same"],
+["MfN1x82I1SM", "e2", "坐禅を補助する仏具「禅鎮」を解説・使ってみた 天台宗 ＜サメに説法＞", 2021, "same"],
+["s8LpaSHSYJ0", "a7", "分からないからこそ歩み寄ることができる「法門無量誓願学」＜サメに説法＞", 2021, "same"],
+["CrmBQdxtXWE", "c3", "”生まれ”の差を越え、仏の教えは皆に開かれたもの 『法華経』長者窮子のたとえ ＜サメに説法＞", 2021, "same"],
+["8Ospn58jCxA", "a2", "動く世間、止まったままの自分【サメに説法】", 2021, "same"],
+["HkfBi88a62Y", "h5", "奈良で「H1法話グランプリ」「小林正尚さんとコラボ」「元興寺」「大安寺」へ ＜vlog＞", 2021, "vlog"],
+["z75tMYW9o0U", "g5", "お賽銭の質問からその意味を考える＜サメに説法＞", 2021, "same"],
+["4c27QiZVETA", "h5", "比叡山 延暦寺 戒壇院へ 親子二人で参拝 「伝教大師1200年大遠忌」＜vlog＞", 2021, "vlog"],
+["cTiTVhGfqfU", "f2", "心の自由とお墓参り〈サメに説法〉", 2021, "same"],
+["j3qXf0sDvZI", "c3", "戯れに画く仏像も功徳となる〈サメに説法〉", 2021, "same"],
+["BEJtt865hIc", "h3", "H1法話グランプリ？ 一目の羅、鳥を得ることあたわず＜サメに説法＞", 2021, "same"],
+["NV2gpvsO7_M", "a6", "水を集めるように善を積むなら、やがて福徳にみたされる＜サメに説法＞", 2021, "same"],
+["vybCfLjHwZg", "b2", "施しは受ける人がいて成り立つ 受け取る大切さ＜サメに説法＞", 2021, "same"],
+["8njxydVK4NY", "b2", "尊い布施のための心構え 「施す者は天に生まれる」（伝教大師最澄）＜サメに説法＞", 2021, "same"],
+["GQFCHWgCfi8", "a1", "怨みの連鎖を止めた実話とお釈迦様の言葉＜サメに説法＞", 2021, "same"],
+["x5MoLNG4jLU", "f4", "お盆という言葉のもつ意味〈サメに説法〉", 2021, "same"],
+["iDV-Z8cqODk", "d3", "比叡山の人は焼き討ちで織田信長を恨んでいますか？〈サメに説法〉", 2021, "same"],
+["c8IaqU5CzFs", "b2", "しんどい時に励まされる「穏やかな表情」「優しい言葉」 和顔愛語 ＜サメに説法＞", 2021, "same"],
+["_mXyY0hAEIM", "b4", "「慈悲」は相手にも自分にも 分け隔てのないもの 〈サメに説法〉", 2021, "same"],
+["4s8vDn_QlIo", "f4", "お盆・施餓鬼 由来を知れば違いも大切な事も見える〈サメに説法〉", 2021, "same"],
+["6ve_amuMODU", "d3", "比叡山の修行の思い出 三千仏礼拝 皆共に仏道を成ぜんことを〈サメに説法〉", 2021, "same"],
+["sn9NavPKINY", "c1", "天台宗のお経「願以此功徳」2種類 回向 法話〈サメに説法〉", 2021, "same"],
+["pPfKRiOpUhY", "a6", "決心しても続かない 伝教大師などのお祖師様が感じたこと「善い心は忘れやすい」〈サメに説法〉", 2021, "same"],
+["AoJbq89sSu8", "h3", "横田南嶺老師・細川晋輔老師・小池陽人師とお話した「伝える」ことについて〈サメに説法〉", 2021, "same"],
+["vo0MF9Zuvis", "a2", "心を軽くする方法を天台大師から学ぶ〈サメに説法〉", 2021, "same"],
+["732oTgWdyMw", "d2", "〈法話〉伝教大師 最澄様が比叡山にこもる際に綴った決意、『願文』を読む〈伝教大師一千二百年大遠忌〉", 2021, "howa"],
+["56owIoFrSzU", "a6", "「18歳で死ぬ人生 死ねない人生 どちらが良いですか？」 いい人生は何で決まるか〈サメに説法〉", 2021, "same"],
+["4C0T7AubqKc", "b2", "お坊さんとしてお茶菓子を頂く事への思い・手を合わせる理由 六波羅蜜 布施 〈サメに説法〉", 2021, "same"],
+["gJ5lEkhpwy8", "i2", "「コロナで大騒ぎしているのが理解できない」という問いに対して思うこと", 2021, "howa"],
+["G8VdxHKdL0c", "h3", "話の内容も大事だけれども見た目も大事 話し方＜サメに説法＞", 2021, "same"],
+["CSZQKkmuIgw", "a2", "将来の不安に支えとしたい言葉＜サメに説法＞", 2021, "same"],
+["b9Sh8xdzsRA", "d3", "比叡山延暦寺の戒壇院について 中の仏さまは？ 最澄の天台宗僧侶育成 戒律制度＜サメに説法＞", 2021, "same"],
+["5kVO4b_5Fhc", "a2", "「今を生きる」過去はすでに去り、未来はまだ来ない、今はとどまらない 今は何がある？＜サメに説法＞", 2021, "same"],
+["VDR24tGW87U", "i1", "名探偵コナンで読み解く「仏になるということ」 天台宗 十界互具【 天国へのカウントダウン】〈サメに説法〉", 2021, "same"],
+["90nAYMnErC4", "h5", "〈vlog〉桜の咲く姫路城の辺りを散歩", 2021, "vlog"],
+["vKpV-5IsoTE", "c1", "天台宗の一部お経って変な読み方しますよね？ 漢字の読み ＜サメに説法＞", 2021, "same"],
+["W16t9y-0CBA", "f4", "お彼岸にお墓参りが素晴らしいと思う理由 六波羅蜜＜サメに説法＞", 2021, "same"],
+["gZWHIzTkKbk", "d6", "「他宗派と仲悪いの？」 集団を作るのは人ですから ＜サメに説法（雑談）＞", 2021, "same"],
+["N0jf7FjR_Cg", "c2", "お経を一緒に読むときに音程が合わないと迷惑ですか？〈サメに説法〉", 2021, "same"],
+["JNC_YYPh_rw", "h1", "捨てにくいモノをお寺に置いていく事について思うところ", 2021, "howa"],
+["Q4wFmFrMZik", "d1", "天台宗の本尊様ってどの仏様でしょう？〈サメに説法〉", 2021, "same"],
+["UY8i04zSjCM", "a3", "老いも病も自然なこと 〈サメに説法〉", 2021, "same"],
+["aluUzNKp6w8", "h3", "〈登録者1000人〉 人の悩みと向き合う対機説法についてYouTubeで思うこと 〈サメに説法〉", 2021, "same"],
+["sNBc6tp9akA", "f3", "道路で動物が死んでいる どこに連絡する？何を想う？ 念仏・南無阿弥陀仏〈サメに説法〉", 2021, "same"],
+["ALFKC86ze2o", "a6", "目標を決めるのがしんどい、決めてもしんどい時に 誓願と精進〈サメに説法〉", 2021, "same"],
+["0HM_R7PrOcg", "a6", "抱負って立てますか？〈サメに説法〉", 2021, "same"],
+["Kwpgs1yj6F0", "h5", "【vlog】お寺で行事・法要のある一日 お寺の空間に触れる事へのおもい", 2020, "vlog"],
+["d-NcqWKUNR4", "d1", "はじめての天台宗 比叡山・最澄・一隅を照らす〈サメに説法〉", 2020, "same"],
+["DVlpwGI_quo", "h5", "浄土宗のお坊さんに念仏や信仰について教えてもらう〈河村英昌さん 神社仏閣オンライン〉", 2020, "vlog"],
+["GqXd37NIAgI", "b8", "年を取ってから仏教に興味が出るのはなぜ？【苦しみと欲】", 2020, "same"],
+["Z_Sg83B4NsA", "a6", "親切にする理由、善いことをした種", 2020, "same"],
+["gCjauGwQTWA", "h3", "僧侶が仏教と共にあること ごえんさんエキスポで話した事について【厳かさと俗の間で】", 2020, "same"],
+["68Zo054lsuk", "f1", "生から死で変わるもの、変わらないもの【枕経で思ったこと】", 2020, "same"],
+["8w5fNXimT9w", "f1", "死は穢れなのか？ 三月またぎ", 2020, "same"],
+["bd8kVddyDTs", "f1", "友引にお葬式をする？ 良い理由・悪い理由", 2020, "same"],
+["H0AR5rsOg6E", "g5", "お経の前にする指パッチンって何？【天台宗 弾指】", 2020, "same"],
+["0R46MlGmfTw", "a5", "天気の話から幸せを感じる 今は晴れていますか？涼しいですか？", 2020, "same"],
+["QIEPq8AgLn0", "f3", "法事の時にお経に期待すること 或る僧侶の向き合い方【善なくして苦は免れない】", 2020, "same"],
+["oHbQGr_uPfI", "d5", "ある僧侶の悩みとそれを支える言葉【道心の中に衣食あり 天台宗 伝教大師最澄】", 2020, "same"],
+["9Jixs2eNWlo", "h5", "【vlog】神戸の天台宗寺院 能福寺へ研修に行ってきた記録【兵庫大仏】", 2020, "vlog"],
+["ZdyroJ8qo7w", "d2", "「底下の最澄」とご自身で言ったその心を、底辺にもいたらぬYouTuberが考える【登録者100人ありがとうございます】", 2020, "same"],
+["SIcOJS_AYtc", "b1", "「私を認めてくれる」という考えは苦しみを生むのか？無我と経験的な「私」", 2020, "same"],
+["ZV4IM75MHdU", "a5", "私をつくる様々な存在 認めてくれる人はいますか？【お盆を終えて思ったこと】", 2020, "same"],
+["NkoqeOLnhok", "f4", "貪りという餓鬼に施す薬【施餓鬼】", 2020, "same"],
+["fbP3HC4r_f8", "c1", "天台宗で読むお経について", 2020, "same"],
+["rzkCh6T-pvs", "a2", "罪は抱え続けるものなのか【罪悪感の対処・懺悔】", 2020, "same"],
+["oF6kfnp4kMg", "f4", "お盆の功徳で誰が救われるのか【布施・無財の七施】", 2020, "same"],
+["nxbV7JzWW7I", "h5", "【VLOG】お寺が多くの人に支えられている事の記録【お盆案内の発送準備 天台宗 姫路山 正明寺】", 2020, "vlog"],
+["sZ3dQY9a73A", "i2", "大変な時だからこそ皆でまず祈りましょう【祈りの習慣化】", 2020, "same"],
+["fCVUMfvaQo4", "d1", "天台宗の好きなところと難しいところ【一目の羅、鳥を得ること能わず】", 2020, "same"],
+["QC0LR2uWsWk", "b1", "森はたくさんの木だが、木は森ではない話【諸行無常・諸法無我】", 2020, "same"],
+["p3p_b6pPmak", "h5", "【VLOG】大阪の黄檗宗自敬寺へ行ってきました 大乗マインドフルネス講座 天台小止観", 2020, "vlog"],
+["3MbYsCuOD7Y", "i2", "マスクの価値は誰が決める？私の価値は誰が決める？：法話巡礼33", 2020, "same"],
+["ID7Fay41ECY", "b2", "話す時にはお布施をいただいています【和顔施 】", 2020, "same"],
+["6i9D9NCT2h8", "f1", "戒名を初めて決める事になった僧侶の話【戒名の意味・文字の選び方・法話 (個人差アリ) 】", 2020, "same"],
+["b7jEZF-FeOQ", "c2", "お経を読んで体と心を調える", 2020, "same"],
+["lMXIw3yc4fo", "g6", "除夜の鐘だけじゃないお寺の鐘【最澄と祈りの鐘】", 2020, "same"],
+["sOkdWBQbItY", "i1", "「どうぶつの森」の世界でも他人と比較してしまい疲れる人へ", 2020, "same"],
+["aS2_U8VEmZg", "a1", "怒りとのお付き合い～5つの「ふた」について～", 2020, "same"]
+]; // [id, 見出しコード, タイトル, おおよその公開年, 種類]
+const FMT = {hitokuchi:"一口法話", same:"サメに説法", howa:"法話・収録", short:"ショート", vlog:"vlog・コラボ", okyo:"お経・法要", info:"お知らせ・まとめ"};
+const TOTAL = VIDEOS.length;
+const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const pct = (n, d) => { const p = n / d * 100; return (p < 10 ? p.toFixed(1) : Math.round(p)) + "%"; };
+const count = {};
+VIDEOS.forEach(v => { count[v[1]] = (count[v[1]] || 0) + 1; count[v[1][0]] = (count[v[1][0]] || 0) + 1; });
+const major = k => CATS.find(c => c.k === k);
+const subOf = code => major(code[0]).subs.find(s => s.k === code);
+const state = { sel: "", q: "", fmt: "", sort: "new" };
+
+document.getElementById("total").textContent = TOTAL;
+
+// 全体の帯
+const share = document.getElementById("share");
+share.innerHTML = CATS.map(c => `<button data-go="${c.k}" style="flex:${count[c.k]} 1 0;background:var(--c${c.k})" title="${esc(c.n)} ${count[c.k]}本 (${pct(count[c.k], TOTAL)})"><b class="s0">${esc(c.s)}</b><span class="s1">${esc(c.n === "お経を知る" ? "経" : c.n === "坐禅と『天台小止観』" ? "禅" : c.s[0])}</span><span class="num">${pct(count[c.k], TOTAL)}</span></button>`).join("");
+
+// 面積マップ
+document.getElementById("map").innerHTML = CATS.map(c => `
+  <div class="blk" style="--c:var(--c${c.k});flex:${count[c.k]} 1 ${Math.max(230, count[c.k] * 4.2)}px">
+    <button class="blk-h" data-go="${c.k}"><b>${esc(c.n)}</b><span class="num">${count[c.k]}本 ・ ${pct(count[c.k], TOTAL)}</span></button>
+    <p>${esc(c.d)}</p>
+    <div class="tiles">${c.subs.map(s => `<button class="tile" data-go="${s.k}" style="flex:${count[s.k]} 1 ${84 + count[s.k] * 5}px;min-height:${Math.round(42 + count[s.k] * 2.4)}px">${esc(s.n)}<span class="num">${count[s.k]}<i>本</i></span></button>`).join("")}</div>
+  </div>`).join("");
+
+// 分野チップと種類の選択肢
+document.getElementById("chips").innerHTML = `<button class="chip" data-go="">すべて <span class="num">${TOTAL}</span></button>` +
+  CATS.map(c => `<button class="chip" data-go="${c.k}" style="--c:var(--c${c.k})">${esc(c.n)} <span class="num">${count[c.k]}</span></button>`).join("");
+const fmtCount = {}; VIDEOS.forEach(v => fmtCount[v[4]] = (fmtCount[v[4]] || 0) + 1);
+document.getElementById("fmt").innerHTML = `<option value="">種類: すべて</option>` + Object.keys(FMT).map(k => `<option value="${k}">${FMT[k]} (${fmtCount[k] || 0})</option>`).join("");
+
+function renderWhere() {
+  const el = document.getElementById("where"), sel = state.sel;
+  if (!sel) {
+    el.style.removeProperty("--c");
+    el.innerHTML = `<div class="crumbs"><strong>全体</strong><span class="num">${TOTAL}本 ・ 9分野 ・ 49見出し</span></div>
+      <p>分野や見出しを選ぶと、ここに全体の中での位置が出ます。上の地図のタイルからも選べます。</p>`;
+    return;
+  }
+  const m = major(sel[0]), s = sel.length > 1 ? subOf(sel) : null;
+  el.style.setProperty("--c", `var(--c${m.k})`);
+  const mN = count[m.k], sN = s ? count[s.k] : 0;
+  const meter = CATS.map(c => c.k !== m.k
+    ? `<i style="flex:${count[c.k]} 1 0;--c:var(--c${c.k})"></i>`
+    : (s ? m.subs.map(x => `<i class="${x.k === s.k ? "on" : ""}" style="flex:${count[x.k]} 1 0;--c:var(--c${m.k});${x.k === s.k ? "" : "opacity:.55"}"></i>`).join("")
+         : `<i class="on" style="flex:${mN} 1 0;--c:var(--c${m.k})"></i>`)).join("");
+  el.innerHTML = `<div class="crumbs"><button data-go="">全体 <span class="num">${TOTAL}本</span></button><span>›</span>` +
+    (s ? `<button data-go="${m.k}">${esc(m.n)} <span class="num">${mN}本</span></button><span>›</span><strong>${esc(s.n)}</strong>`
+       : `<strong>${esc(m.n)}</strong>`) + `</div>
+    <p>${s ? `この見出しは <b class="num">${sN}本</b>。「${esc(m.n)}」の <b class="num">${pct(sN, mN)}</b>、全体の <b class="num">${pct(sN, TOTAL)}</b> です。`
+           : `${esc(m.d)}。<b class="num">${mN}本</b>で、全体の <b class="num">${pct(mN, TOTAL)}</b> です。`}</p>
+    <div class="meter" aria-hidden="true">${meter}</div>
+    <div class="sibs">${m.subs.map(x => `<button data-go="${x.k}" aria-current="${s && x.k === s.k}">${esc(x.n)} <span class="num">${count[x.k]}</span></button>`).join("")}</div>`;
+}
+
+function renderList() {
+  const { sel, q, fmt, sort } = state;
+  const words = q.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  let rows = VIDEOS.map((v, i) => ({ v, i })).filter(({ v }) =>
+    (!sel || v[1].startsWith(sel)) && (!fmt || v[4] === fmt) && words.every(w => v[2].toLowerCase().includes(w)));
+  if (sort === "old") rows.reverse();
+  const by = {}; rows.forEach(r => (by[r.v[1]] = by[r.v[1]] || []).push(r.v));
+  const filtered = !!(words.length || fmt);
+  let html = "";
+  CATS.forEach(c => {
+    const subs = c.subs.filter(s => by[s.k]);
+    if (!subs.length) return;
+    const n = subs.reduce((a, s) => a + by[s.k].length, 0);
+    html += `<section class="grp" style="--c:var(--c${c.k})"><h3>${esc(c.n)} <small class="num">${filtered ? `${n}本が該当 / ${count[c.k]}本` : `${n}本 ・ 全体の${pct(n, TOTAL)}`}</small></h3>` +
+      subs.map(s => `<div class="sub"><h4>${esc(s.n)} <small class="num">${filtered ? `${by[s.k].length} / ${count[s.k]}本` : `${by[s.k].length}本`}</small></h4><ol>` +
+        by[s.k].map(v => `<li><a href="https://www.youtube.com/watch?v=${v[0]}" target="_blank" rel="noopener">${esc(v[2])}</a><span class="f">${FMT[v[4]]}</span><span class="num">${v[3]}年${v[3] < 2026 ? "頃" : ""}</span></li>`).join("") +
+        `</ol></div>`).join("") + `</section>`;
+  });
+  document.getElementById("list").innerHTML = html || `<p class="none">条件に合う動画がありません。言葉を短くするか、分野を「すべて」に戻してください。</p>`;
+}
+
+function renderMarks() {
+  const sel = state.sel;
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", b.dataset.go === (sel ? sel[0] : "")));
+  document.querySelectorAll(".tile").forEach(b => b.setAttribute("aria-current", b.dataset.go === sel));
+  document.querySelectorAll("#share button").forEach(b => b.classList.toggle("dim", !!sel && b.dataset.go !== sel[0]));
+}
+function render() { renderWhere(); renderList(); renderMarks(); }
+
+function readHash() {
+  const h = location.hash.slice(1);
+  state.sel = (h && (h.length === 1 ? major(h) : major(h[0]) && subOf(h))) ? h : "";
+}
+document.addEventListener("click", e => {
+  const b = e.target.closest("[data-go]");
+  if (!b) return;
+  const go = b.dataset.go, fromTop = !b.closest("main") && !b.closest(".bar");
+  state.sel = go;
+  try { history.replaceState(null, "", go ? "#" + go : location.pathname + location.search); } catch (_) { location.hash = go; }
+  render();
+  if (fromTop) document.getElementById("index").scrollIntoView();
+  else if (window.scrollY > document.getElementById("index").offsetTop) window.scrollTo(0, document.getElementById("index").offsetTop);
+});
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; renderList(); });
+document.getElementById("fmt").addEventListener("change", e => { state.fmt = e.target.value; renderList(); });
+document.getElementById("sort").addEventListener("change", e => { state.sort = e.target.value; renderList(); });
+addEventListener("hashchange", () => { readHash(); render(); });
+readHash(); render();
+</script>
+</body>
+</html>
